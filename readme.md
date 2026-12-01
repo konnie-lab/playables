@@ -2,6 +2,12 @@
 
 Static portfolio for https://konnie-lab.github.io/playables/.
 
+## Fish of Fortune and the recruiter preview
+
+Run `npm run preview` for the local workshop. Open `?project=fish` to select its third exhibit directly. The standalone game at `fish-of-fortune/index.html` is the default Fish of Fortune v2 export from Konnie-Lab. The blue workshop and both character renders are in `assets/fish-workshop/`, alongside their ImageGen prompts.
+
+Run `npm run preview:recruiter` to open the separate `recruiter/` homepage in the default browser. It shares the three standalone games, profile and CV. Each thumbnail in `assets/recruiter/` is a screenshot taken inside the corresponding game. A demo loads when selected and closes when the visitor starts another one.
+
 ## Pageview counter (2026-11-12)
 
 `analytics.js` counts only public, top-level opens of `/playables/` (including its `index.html` alias) and `/playables/about.html`. They appear separately as **Konnie Lab — Portfolio** and **Konnie Lab — About me** in https://konnie-lab.goatcounter.com/, alongside the separately integrated Save Your Job page. Each reload is another view, not another identified person. Embedded games, switching projects, restarting games, archives, local previews and automated browsers are excluded.

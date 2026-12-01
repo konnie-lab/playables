@@ -22,7 +22,7 @@ async (page) => {
     check(await page.evaluate(() => previousPortfolioApp.destroyed && previousPortfolioApp.audio.active.size === 0 && previousPortfolioApp.loop.subscriberCount === 0), 'Previous app and voices destroyed');
     await page.evaluate(() => delete window.previousPortfolioApp);
     check(await page.locator('#projectName').textContent() === 'COURTSIDE', 'Basketball selected');
-    check(await page.locator('#projectCount').textContent() === '02 / 02', 'Panel counter follows selection');
+    check(await page.locator('#projectCount').textContent() === '02 / 03', 'Panel counter follows selection');
     check(await page.evaluate(() => document.getElementById('gameFrame').contentWindow.app.audio.muted), 'Mute survives project change');
     check(await page.locator('.project-section').count() === 1, 'One project showcase');
     check((await page.locator('#project-title').textContent()).includes('COURTSIDE'), 'Showcase follows selected game');
@@ -57,13 +57,16 @@ async (page) => {
     check(!await page.evaluate(() => document.body.classList.contains('player-expanded')), 'Escape closes player');
     await page.locator('#previousProject').click();
     await ready();
-    check(await page.locator('#projectCount').textContent() === '01 / 02', 'Outer arrows update panel counter');
+    check(await page.locator('#projectCount').textContent() === '01 / 03', 'Outer arrows update panel counter');
     check((await page.locator('#project-title').textContent()).includes('Castle Duels'), 'Castle showcase restored');
     check((await page.locator('.standalone-link').getAttribute('href')).startsWith('castle-duels/'), 'Castle standalone link restored');
     check(await page.evaluate(() => document.getElementById('gameFrame').contentWindow.app.main.soundButton.muted), 'Castle sound restored');
     for (let i = 0; i < 5; i++) await page.locator('#nextProject').click();
     await ready();
-    check(await page.locator('#projectName').textContent() === 'COURTSIDE', 'Rapid switching settles on correct project');
+    check(await page.locator('#projectName').textContent() === 'FISH OF FORTUNE', 'Rapid switching settles on correct project');
+    check(await page.locator('#projectCount').textContent() === '03 / 03', 'Fish is the third project');
+    check((await page.locator('.standalone-link').getAttribute('href')).startsWith('fish-of-fortune/'), 'Fish standalone link');
+    check(await page.evaluate(() => document.getElementById('gameFrame').contentWindow.app.main.soundButton.muted), 'Fish inherits mute');
     await page.locator('#motionBtn').click();
     check(await page.evaluate(() => document.body.classList.contains('ambience-paused')), 'Ambience pause');
     await page.locator('#motionBtn').click();

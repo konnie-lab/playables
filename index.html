@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2eee4">
-  <meta name="description" content="Konnie Lab — Konstantin’s playable workshop. Handcrafted with code and magic. Play Castle Duels and COURTSIDE in your browser.">
+  <meta name="description" content="Konnie Lab — Konstantin’s playable workshop. Handcrafted with code and magic. Play Castle Duels, COURTSIDE and Fish of Fortune in your browser.">
   <title>Konnie Lab — The playable workshop</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261107-projects">
   <link rel="stylesheet" href="castle-workshop.css?v=20261103-glow3">
-  <link rel="stylesheet" href="portfolio-projects.css?v=20261107-cast9">
+  <link rel="stylesheet" href="portfolio-projects.css?v=20261201-waterline">
   <script src="spark-burst.js?v=20261103-spark-origin1" defer></script>
-  <script src="script.js?v=20261107-projects12" defer></script>
+  <script src="lagoon-waves.js?v=20261201-waterline" defer></script>
+  <script src="script.js?v=20261201-waterline" defer></script>
   <script src="analytics.js?v=20261112" defer></script>
 </head>
 <body class="castle-workshop">
@@ -31,6 +32,12 @@
       <section class="workshop" id="workshop" data-project="castle" aria-label="The playable workshop">
         <div class="workshop-art" aria-hidden="true">
           <div class="basketball-backdrop"></div>
+          <div class="fish-backdrop">
+            <canvas class="lagoon-waves" width="236" height="64"></canvas>
+            <img class="chamber-boat" src="assets/fish-workshop/trawler-full-hull.webp" alt="" draggable="false">
+            <canvas class="lagoon-foreground" width="472" height="128"></canvas>
+          </div>
+          <div class="fish-cast"><img class="fish-skipper" src="assets/fish-workshop/skipper.webp" alt="" draggable="false"><img class="fish-helper" src="assets/fish-workshop/penguin-friendly.webp" alt="" draggable="false"></div>
           <div class="machine-gear gear-upper"><img src="assets/workshop-layers/gear.webp" alt="" draggable="false"></div>
           <div class="machine-gear gear-lower"><img src="assets/workshop-layers/gear.webp" alt="" draggable="false"></div>
           <div class="conveyor-character conveyor-orange"><span class="character-shadow"></span><img class="character-figure" src="assets/castle-workshop/mage-orange.webp" alt="" draggable="false"><span class="spell-orb spell-warm"><img src="assets/castle-workshop/spell.webp" alt="" draggable="false"><span class="spell-fx"></span></span></div>
@@ -57,8 +64,8 @@
           </div>
         </div>
         <div class="workshop-shade" aria-hidden="true"></div>
-        <div class="room-label" role="group" aria-label="Choose a playable"><span class="status-dot" aria-hidden="true"></span><button class="panel-project-arrow" data-project-step="-1" type="button" aria-label="Previous playable"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="m11 5-6 7 6 7"/></svg></button><span class="project-current" aria-live="polite"><span id="projectName">CASTLE DUELS</span><small id="projectCount">01 / 02</small></span><button class="panel-project-arrow" data-project-step="1" type="button" aria-label="Next playable"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="m5 5 6 7-6 7"/></svg></button></div>
-        <div class="project-switcher" role="group" aria-label="Choose a playable"><button id="previousProject" type="button" aria-label="Previous project: COURTSIDE"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 4 4 20l16 16"/></svg></button><button id="nextProject" type="button" aria-label="Next project: COURTSIDE"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="m4 4 16 16L4 36"/></svg></button></div>
+        <div class="room-label" role="group" aria-label="Choose a playable"><span class="status-dot" aria-hidden="true"></span><button class="panel-project-arrow" data-project-step="-1" type="button" aria-label="Previous playable"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="m11 5-6 7 6 7"/></svg></button><span class="project-current" aria-live="polite"><span id="projectName">CASTLE DUELS</span><small id="projectCount">01 / 03</small></span><button class="panel-project-arrow" data-project-step="1" type="button" aria-label="Next playable"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="m5 5 6 7-6 7"/></svg></button></div>
+        <div class="project-switcher" role="group" aria-label="Choose a playable"><button id="previousProject" type="button" aria-label="Previous project: Fish of Fortune"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 4 4 20l16 16"/></svg></button><button id="nextProject" type="button" aria-label="Next project: COURTSIDE"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="m4 4 16 16L4 36"/></svg></button></div>
         <div class="machine-glow" aria-hidden="true"></div>
 
         <span class="scene-label scene-label-input" aria-hidden="true">01 / A SPARK</span>
@@ -70,7 +77,7 @@
             <span class="phone-button phone-button-one" aria-hidden="true"></span><span class="phone-button phone-button-two" aria-hidden="true"></span>
             <div class="phone-screen">
               <div class="loading-screen" id="loadingScreen"><img class="loader-mark" src="assets/favicon.svg" width="52" height="52" alt=""><strong>Opening a little world…</strong><span>Castle Duels</span></div>
-              <iframe id="gameFrame" title="Castle Duels — interactive playable demo" src="castle-duels/index.html?v=20261107-image-upload" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" tabindex="0"></iframe>
+              <iframe id="gameFrame" title="Castle Duels — interactive playable demo" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" tabindex="0"></iframe>
               <div class="phone-camera" aria-hidden="true"></div>
             </div>
           </div>

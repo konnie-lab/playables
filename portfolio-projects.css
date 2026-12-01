@@ -20,6 +20,34 @@
 .room-kicker { padding-right: 0; border-right: 0; font-size: 8px; letter-spacing: 1.3px; color: #bac9c9; }
 .basketball-backdrop { position: absolute; inset: 0; background: url('assets/basketball-workshop/background-gold.webp') center / 100% 100% no-repeat; opacity: 0; transition: opacity .65s ease; }
 .basketball-cast { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.fish-backdrop, .fish-cast { display: none; position: absolute; inset: 0; pointer-events: none; }
+[data-project='fish'] .fish-backdrop { display: block; background: url('assets/fish-workshop/workshop-empty-pool.webp') center / 100% 100% no-repeat; }
+/* The water texture occupies (750, 202, 236, 64) on the 1536 × 1024 set. */
+.lagoon-waves, .lagoon-foreground { position: absolute; left: 48.828125%; top: 19.7265625%; width: 15.364583%; height: 6.25%; }
+.lagoon-foreground:not(.is-rendered) {
+  background: url('assets/fish-workshop/lagoon-water.webp') center / 100% 100%;
+  clip-path: polygon(0 49%, 16% 46%, 23% 49%, 31% 47%, 42% 53%, 51% 50%, 61% 54%, 72% 49%, 80% 51%, 88% 47%, 100% 49%, 100% 100%, 0 100%);
+}
+.chamber-boat {
+  position: absolute;
+  left: 51.9%; top: 13.85%; width: 10.68%; height: auto;
+  transform-origin: 50% 77%;
+  animation: boat-on-water 3.8s ease-in-out infinite alternate;
+}
+@keyframes boat-on-water {
+  from { transform: translateY(1%) rotate(-2.8deg); }
+  to { transform: translateY(-1.4%) rotate(2.8deg); }
+}
+[data-project='fish'] .fish-cast { display: block; z-index: 1; }
+[data-project='fish'] .conveyor-character, [data-project='fish'] .chamber-content { visibility: hidden; }
+.fish-skipper, .fish-helper { position: absolute; object-fit: contain; object-position: center bottom; transform-origin: 50% 99%; filter: drop-shadow(1px 4px 2px #08283473); }
+.fish-skipper { left: 17%; bottom: 46%; width: 19%; height: 30%; animation: captain-breathe 3.8s ease-in-out infinite; }
+.fish-helper { left: 8%; bottom: 43%; width: 9%; height: 13%; animation: penguin-sway 3.1s ease-in-out infinite; }
+@keyframes penguin-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+[data-project='fish'] .chamber-light-ring { border-color: #defcff; box-shadow: 0 0 8px 2px #b3f5ff, 0 0 16px 4px #3cc7ff; }
+[data-project='fish'] .ring-upper { left: 48.9%; top: 20%; width: 15.15%; height: 5.85%; clip-path: inset(50% -10% -30%); }
+[data-project='fish'] .chamber-light-wash, [data-project='fish'] .machine-glow { background: radial-gradient(ellipse, #68dbff45, transparent 68%); }
+body:has([data-project='fish']) .project-section { background: #dfedf1; }
 .conveyor-character, .chamber-content { transition: opacity .4s ease; }
 [data-project='basketball'] .basketball-backdrop,
 [data-project='basketball'] .basketball-cast { opacity: 1; }
@@ -69,6 +97,8 @@
   .player-controls button { font-size: 10px; }
 }
 @media (max-width: 720px) {
+  .fish-skipper { left: 25%; bottom: 46.5%; width: 15%; height: 23%; }
+  .fish-helper { left: 37.4%; bottom: 71.8%; width: 4.9%; height: 8%; }
   .site-header { height: 70px; }
   .intro { display: flex; flex-wrap: wrap; gap: 11px; padding: 20px 6% 22px; }
   .intro h1 { font-size: clamp(32px, 7.3vw, 49px); letter-spacing: -1.8px; }

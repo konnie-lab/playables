@@ -23,6 +23,9 @@ const projects = [
   { id: 'basketball', name: 'COURTSIDE', url: 'basketball/index.html?v=20261107',
     tagline: 'Your team. Your call.', description: ['Pick your captain, hire a coach, and build a team with a budget that matters.', 'Clutch shots, missed chances, and courtside emotions. Every choice changes the game.'],
     tags: ['2D + SHADERS', 'BASKETBALL MANAGEMENT', 'INTERACTIVE DEMO'] },
+  { id: 'fish', name: 'Fish of Fortune', url: 'fish-of-fortune/index.html',
+    tagline: 'From the shallows to the shop.', description: ['Wade into the lagoon, catch tropical fish and stock the dockside counter.', 'Spend your first sales on a penguin helper and save up for a fishing boat.'],
+    tags: ['3D + PHYSICS', 'FISHING TYCOON', 'INTERACTIVE DEMO'] },
 ];
 let projectIndex = 0;
 const previousProject = document.getElementById('previousProject');
@@ -33,6 +36,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // Keep all sprite coordinates in the artwork's 1536 × 1024 space.
 const workshop = document.getElementById('workshop');
 const artwork = document.querySelector('.workshop-art');
+const lagoonWaves = createLagoonWaves(document.querySelector('.lagoon-waves'), document.querySelector('.lagoon-foreground'));
 
 const sparkTexture = new Image();
 const sparkBursts = [...document.querySelectorAll('.spell-fx')]
@@ -42,12 +46,13 @@ sparkTexture.src = 'assets/castle-workshop/star_fx_yellow.webp';
 
 function updateWorkshopEffects() {
   workshop.classList.toggle('workshop-hidden', document.hidden);
-  const running = sparkTexture.complete && sparkTexture.naturalWidth > 0 &&
-    projects[projectIndex].id === 'castle' &&
-    !document.hidden && !reducedMotion.matches &&
+  const running = !document.hidden && !reducedMotion.matches &&
     !document.body.classList.contains('ambience-paused') &&
     !workshop.classList.contains('workshop-offscreen');
-  sparkBursts.forEach(effect => effect.setRunning(running));
+  const project = projects[projectIndex].id;
+  const showSparks = running && project === 'castle' && sparkTexture.naturalWidth > 0;
+  sparkBursts.forEach(effect => effect.setRunning(showSparks));
+  lagoonWaves.setRunning(running && project === 'fish');
 }
 
 function layoutWorkshop() {
@@ -159,10 +164,9 @@ function selectProject(index) {
   const project = projects[projectIndex];
   workshop.dataset.project = project.id;
   document.getElementById('projectName').textContent = project.name.toUpperCase();
-  document.getElementById('projectCount').textContent = `0${projectIndex + 1} / 02`;
-  const other = projects[(projectIndex + 1) % projects.length].name;
-  previousProject.setAttribute('aria-label', `Previous project: ${other}`);
-  nextProject.setAttribute('aria-label', `Next project: ${other}`);
+  document.getElementById('projectCount').textContent = `0${projectIndex + 1} / 0${projects.length}`;
+  previousProject.setAttribute('aria-label', `Previous project: ${projects.at(projectIndex - 1).name}`);
+  nextProject.setAttribute('aria-label', `Next project: ${projects[(projectIndex + 1) % projects.length].name}`);
   document.querySelector('.project-title .eyebrow').textContent = `FRESH FROM THE LAB / 00${projectIndex + 1}`;
   document.getElementById('project-title').firstChild.textContent = project.name;
   document.querySelector('.project-title > p:last-child').textContent = project.tagline;
@@ -175,6 +179,8 @@ function selectProject(index) {
 }
 
 previousProject.addEventListener('click', () => selectProject(projectIndex - 1));
+const requestedProject = new URLSearchParams(location.search).get('project');
+selectProject(Math.max(0, projects.findIndex(project => project.id === requestedProject)));
 nextProject.addEventListener('click', () => selectProject(projectIndex + 1));
 document.querySelectorAll('[data-project-step]').forEach(button => button.addEventListener('click', () => selectProject(projectIndex + Number(button.dataset.projectStep))));
 document.querySelector('.project-switcher').addEventListener('keydown', event => {

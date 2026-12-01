@@ -36,7 +36,8 @@ server.on('error', error => {
   process.exitCode = 1;
 });
 server.once('listening', () => {
-  const url = `http://127.0.0.1:${server.address().port}/playables/`;
+  const page = process.argv.includes('--recruiter') ? 'recruiter/' : '';
+  const url = `http://127.0.0.1:${server.address().port}/playables/${page}`;
   console.log(`Portfolio: ${url}`);
   if (process.argv.includes('--no-open')) return;
   const command = process.platform === 'win32' ? 'rundll32.exe' : process.platform === 'darwin' ? 'open' : 'xdg-open';
